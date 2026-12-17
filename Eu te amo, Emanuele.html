@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eu te amo, Emanuele</title>
+<meta name="claude:search" content="A romantic love-letter website that tells one person how much they are loved, with a large pulsing heart, a handwritten-style name, rotating love phrases and hearts floating across the screen. Visitors tap the heart, cards and words to release bursts of hearts, read reasons and a short letter, see 'I love you' in many languages and answer a playful question where the 'no' button runs away. Deep wine and blush pink palette, like a digital valentine or love declaration page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,400&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--wine:#3d0b1c;--deep:#24060f;--blush:#ffd6dc;--rose:#ff4d6d;--ink:#fff1f3;--wi:#4a0d22}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--wine);color:var(--ink);font:17px/1.6 'DM Sans',system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h2{font:600 clamp(32px,6vw,50px)/1.05 Fraunces,Georgia,serif;margin:0 0 .45em;letter-spacing:-.01em}
+.band{padding-block:clamp(56px,8vw,104px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1140px;margin:0 auto}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--blush);outline-offset:3px}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="h" viewBox="0 0 100 90"><path d="M50 88C20 65 0 45 0 25 0 10 12 0 27 0c11 0 19 6 23 15C54 6 62 0 73 0c15 0 27 10 27 25 0 20-20 40-50 63z"/></symbol></svg>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<style>
+.hero{min-height:100svh;display:flex;flex-direction:column;padding-top:18px;background:radial-gradient(110% 70% at 72% 45%,#7a1636 0%,#4a0d22 45%,var(--deep) 100%)}
+nav{display:flex;justify-content:space-between;align-items:center;max-width:1140px;width:100%;margin:0 auto}
+.mark{font:400 36px/1 'Great Vibes',cursive;color:var(--blush);text-decoration:none}
+.links{display:flex}
+.links a{color:var(--blush);text-decoration:none;padding:10px;border-radius:99px;font-size:15px}
+.links a:hover{background:rgba(255,214,220,.12)}
+.hgrid{flex:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:4vw;max-width:1140px;width:100%;margin:0 auto;padding-top:24px}
+.to{color:var(--blush);font-size:18px;margin:0}
+h1{margin:0;font-weight:400}
+h1 .first{display:block;font:400 clamp(78px,12vw,132px)/1.05 'Great Vibes',cursive;color:#fff;padding-right:.1em}
+h1 .last{display:block;font:600 clamp(20px,3vw,30px)/1.2 Fraunces,Georgia,serif;color:var(--blush)}
+.tw{font:italic 400 clamp(20px,2.6vw,26px)/1.4 Fraunces,Georgia,serif;min-height:2.8em;margin:22px 0 26px}
+.caret{display:inline-block;width:2px;height:1.1em;background:var(--rose);margin-left:3px;vertical-align:-.18em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.cta{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 26px;border-radius:99px;background:var(--rose);color:#fff;text-decoration:none;font-weight:600}
+.cta:hover{background:#ff3360}
+.cta svg{width:18px;height:16px;fill:#fff}
+.heartbox{position:relative;display:grid;justify-items:center}
+.glow{position:absolute;inset:0 4% 12%;border-radius:50%;background:radial-gradient(circle,rgba(255,77,109,.5),rgba(255,77,109,0) 65%)}
+#bigheart{position:relative;background:none;border:0;padding:0;width:min(440px,100%);border-radius:40px}
+#bigheart svg{display:block;width:100%;height:auto;overflow:visible}
+.beat{transform-box:fill-box;transform-origin:center;animation:beat 1.3s ease-in-out infinite}
+@keyframes beat{0%,60%,100%{transform:scale(1)}14%{transform:scale(1.08)}28%{transform:scale(.98)}42%{transform:scale(1.05)}}
+.spark{transform-box:fill-box;transform-origin:center;animation:twk 2.4s ease-in-out infinite}
+@keyframes twk{0%,100%{opacity:.15;transform:scale(.5)}50%{opacity:1;transform:scale(1)}}
+.hint{position:relative;text-align:center;color:var(--blush);margin:6px 0 0;font-size:15px;min-height:1.6em}
+@media(max-width:760px){.hgrid{grid-template-columns:minmax(0,1fr);text-align:center;gap:4px;padding-top:10px}#bigheart{width:min(290px,70vw)}.tw{margin:14px 0 20px}}
+</style>
+<header class="hero band">
+  <nav>
+    <a class="mark" href="#">E</a>
+    <div class="links"><a href="#motivos">Motivos</a><a href="#carta">Carta</a><a href="#pergunta">Pergunta</a></div>
+  </nav>
+  <div class="hgrid">
+    <div>
+      <p class="to">Para o amor da minha vida</p>
+      <h1><span class="first">Emanuele</span><span class="last">Lagoin Gonçalves</span></h1>
+      <p class="tw" aria-live="polite"><span id="tw">Você é o meu lugar favorito no mundo.</span><span class="caret"></span></p>
+      <a class="cta" href="#motivos"><svg viewBox="0 0 100 90"><use href="#h"/></svg>Por que eu te amo</a>
+    </div>
+    <div class="heartbox">
+      <div class="glow"></div>
+      <button id="bigheart" aria-label="Toque no coração">
+        <svg viewBox="0 0 240 230" aria-hidden="true">
+          <defs>
+            <linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7891"/><stop offset="1" stop-color="#c50f3d"/></linearGradient>
+            <clipPath id="hc"><path d="M120 200C70 162 20 128 20 80 20 48 44 24 74 24c20 0 36 11 46 28 10-17 26-28 46-28 30 0 54 24 54 56 0 48-50 82-100 120z"/></clipPath>
+          </defs>
+          <ellipse cx="120" cy="216" rx="66" ry="8" fill="#000" opacity=".28"/>
+          <g class="beat">
+            <path d="M120 200C70 162 20 128 20 80 20 48 44 24 74 24c20 0 36 11 46 28 10-17 26-28 46-28 30 0 54 24 54 56 0 48-50 82-100 120z" fill="url(#hg)"/>
+            <g clip-path="url(#hc)"><path d="M230 40 120 210 240 230z" fill="#7d0a2a" opacity=".35"/></g>
+            <path d="M44 74c2-20 16-32 34-32" stroke="#fff" stroke-width="8" stroke-linecap="round" fill="none" opacity=".6"/>
+            <circle cx="46" cy="96" r="5" fill="#fff" opacity=".55"/>
+            <text x="120" y="112" text-anchor="middle" font-family="'Great Vibes',cursive" font-size="40" fill="#fff">te amo</text>
+          </g>
+          <g transform="translate(26 36)"><path class="spark" d="M0-11 3-3 11 0 3 3 0 11-3 3-11 0-3-3z" fill="#ffd6dc"/></g>
+          <g transform="translate(214 26)"><path class="spark" style="animation-delay:.7s" d="M0-9 2.5-2.5 9 0 2.5 2.5 0 9-2.5 2.5-9 0-2.5-2.5z" fill="#fff"/></g>
+          <g transform="translate(222 150)"><path class="spark" style="animation-delay:1.4s" d="M0-8 2-2 8 0 2 2 0 8-2 2-8 0-2-2z" fill="#ffd6dc"/></g>
+          <g transform="translate(14 160)"><path class="spark" style="animation-delay:1s" d="M0-7 2-2 7 0 2 2 0 7-2 2-7 0-2-2z" fill="#fff"/></g>
+        </svg>
+      </button>
+      <p class="hint" id="beats">Toque no coração</p>
+    </div>
+  </div>
+</header>
+
+<style>
+.why{background:var(--blush);color:var(--wi)}
+.lead{font-size:19px;max-width:60ch;margin:0 0 32px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
+.card{background:#fff;border-radius:20px;padding:24px 22px 26px;box-shadow:0 12px 26px -16px rgba(74,13,34,.5);transition:transform .25s;cursor:pointer}
+.card:hover{transform:translateY(-4px) rotate(-.6deg)}
+.card svg{width:30px;height:27px;fill:var(--rose);display:block;margin-bottom:12px}
+.card h3{font:600 22px/1.2 Fraunces,Georgia,serif;margin:0 0 6px}
+.card p{margin:0;font-size:16px;color:#7a3247}
+</style>
+<section id="motivos" class="band why">
+  <div class="wrap">
+    <h2>Motivos pelos quais eu te amo</h2>
+    <p class="lead">A lista verdadeira não tem fim, mas aqui vão alguns que eu penso todos os dias.</p>
+    <div class="cards">
+      <article class="card" data-burst="12"><svg viewBox="0 0 100 90"><use href="#h"/></svg><h3>Seu sorriso</h3><p>Ele ilumina até os meus dias mais nublados.</p></article>
+      <article class="card" data-burst="12"><svg viewBox="0 0 100 90"><use href="#h"/></svg><h3>Seu olhar</h3><p>Quando você me olha, o mundo inteiro desacelera.</p></article>
+      <article class="card" data-burst="12"><svg viewBox="0 0 100 90"><use href="#h"/></svg><h3>Sua risada</h3><p>É a minha música preferida, e eu nunca canso de ouvir.</p></article>
+      <article class="card" data-burst="12"><svg viewBox="0 0 100 90"><use href="#h"/></svg><h3>Seu abraço</h3><p>É o lugar onde tudo fica calmo e eu me sinto em casa.</p></article>
+      <article class="card" data-burst="12"><svg viewBox="0 0 100 90"><use href="#h"/></svg><h3>Seu coração</h3><p>Você cuida de quem ama com uma doçura que me encanta.</p></article>
+      <article class="card" data-burst="12"><svg viewBox="0 0 100 90"><use href="#h"/></svg><h3>A gente</h3><p>Ao seu lado eu viro a melhor versão de mim.</p></article>
+    </div>
+  </div>
+</section>
+
+<style>
+.langs{background:var(--wine)}
+.langs .lead{color:var(--blush)}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:12px}
+.chips button{background:rgba(255,214,220,.07);border:1px solid rgba(255,214,220,.22);border-radius:18px;padding:16px 18px;text-align:left;min-height:84px;transition:background .2s,transform .2s}
+.chips button:hover{background:rgba(255,77,109,.22);transform:translateY(-2px)}
+.chips b{display:block;font:600 22px/1.2 Fraunces,Georgia,serif;color:#fff}
+.chips small{color:var(--blush);font-size:14px}
+.meter{margin-top:56px;max-width:760px}
+.mtop{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px}
+.mtop span{font:600 22px/1.2 Fraunces,Georgia,serif}
+.mtop b{font:600 52px/1 Fraunces,Georgia,serif;color:var(--rose)}
+.track{height:18px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+.track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--blush),var(--rose));transform-origin:left;animation:fill 2.6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.msmall{color:var(--blush);margin:10px 0 0;font-size:15px}
+</style>
+<section class="band langs">
+  <div class="wrap">
+    <h2>Eu te amo, em todas as línguas</h2>
+    <p class="lead">Se uma só não basta, eu digo no mundo inteiro. Toque em cada uma.</p>
+    <div class="chips">
+      <button data-burst="18"><b>Eu te amo</b><small>Português</small></button>
+      <button data-burst="18"><b>I love you</b><small>Inglês</small></button>
+      <button data-burst="18"><b>Te amo</b><small>Espanhol</small></button>
+      <button data-burst="18"><b>Je t'aime</b><small>Francês</small></button>
+      <button data-burst="18"><b>Ti amo</b><small>Italiano</small></button>
+      <button data-burst="18"><b>Ich liebe dich</b><small>Alemão</small></button>
+      <button data-burst="18"><b>愛してる</b><small>Japonês</small></button>
+      <button data-burst="18"><b>사랑해</b><small>Coreano</small></button>
+      <button data-burst="18"><b>Я тебя люблю</b><small>Russo</small></button>
+      <button data-burst="18"><b>Σ'αγαπώ</b><small>Grego</small></button>
+      <button data-burst="18"><b>Seni seviyorum</b><small>Turco</small></button>
+      <button data-burst="18"><b dir="rtl">أحبك</b><small>Árabe</small></button>
+    </div>
+    <div class="meter">
+      <div class="mtop"><span>Quanto eu te amo</span><b>∞</b></div>
+      <div class="track"><i></i></div>
+      <p class="msmall">A barra encheu e não deu conta. Passou de 100% faz tempo.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.letter{background:var(--blush);color:var(--wi)}
+.letter h2{text-align:center;margin-bottom:56px}
+.paper{max-width:680px;margin:0 auto;background:#fffafb;border-radius:10px;padding:clamp(34px,6vw,60px) clamp(22px,6vw,60px);box-shadow:0 30px 60px -30px rgba(74,13,34,.55);position:relative}
+.seal{position:absolute;top:-30px;left:50%;margin-left:-30px;width:60px;height:60px;border-radius:50%;background:var(--rose);display:grid;place-items:center;box-shadow:0 6px 14px -4px rgba(120,10,40,.5)}
+.seal svg{width:28px;height:25px;fill:#fff}
+.hi{font:400 48px/1.1 'Great Vibes',cursive;color:var(--rose);margin:6px 0 16px}
+.paper p{font:400 18px/1.75 Fraunces,Georgia,serif;margin:0 0 1em}
+.sign{text-align:right;margin:24px 0 0}
+.sign span{display:block;font-size:16px;color:#7a3247}
+.sign b{font:400 42px/1.1 'Great Vibes',cursive;color:var(--wi)}
+</style>
+<section id="carta" class="band letter">
+  <div class="wrap">
+    <h2>Uma carta para você</h2>
+    <div class="paper">
+      <div class="seal"><svg viewBox="0 0 100 90"><use href="#h"/></svg></div>
+      <p class="hi">Minha Emanuele,</p>
+      <p>Eu fiz este cantinho só para dizer o que meu coração repete o dia inteiro: eu te amo. Amo o seu jeito, a sua voz, o seu cuidado e até as suas manias. Você chegou e deixou tudo mais leve, mais bonito e cheio de sentido.</p>
+      <p>Agradeço por cada sorriso, cada abraço e cada momento que a gente divide. Quero continuar escrevendo uma história linda ao seu lado, um dia de cada vez, com muito carinho.</p>
+      <p>E se um dia você duvidar do quanto é especial, volta aqui e lê de novo: você é amada, hoje e sempre.</p>
+      <p class="sign"><span>Com todo o meu amor,</span><b>quem te ama</b></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.ask{background:radial-gradient(90% 70% at 50% 30%,#6a1430,var(--deep));text-align:center}
+.ask h2{max-width:17ch;margin-inline:auto}
+.ask .lead{margin-inline:auto;color:var(--blush)}
+.arena{position:relative;height:230px;max-width:560px;margin:8px auto 0}
+.arena button{position:absolute;top:80px;height:56px;min-width:150px;padding:0 24px;border-radius:99px;font-weight:600;font-size:18px;white-space:nowrap}
+#yes{left:calc(50% - 165px);background:var(--rose);color:#fff;border:0;z-index:2;transition:transform .2s;box-shadow:0 10px 24px -8px rgba(255,77,109,.7)}
+#no{left:calc(50% + 15px);background:var(--deep);color:var(--blush);border:2px solid rgba(255,214,220,.5);transition:left .25s,top .25s}
+#yay .big{font:400 clamp(64px,12vw,110px)/1.05 'Great Vibes',cursive;color:#fff;margin:10px 0 0}
+#yay p{font:italic 400 22px/1.5 Fraunces,Georgia,serif;color:var(--blush);margin:8px auto 0;max-width:30ch}
+footer{background:var(--deep);color:var(--blush);text-align:center;font-size:15px}
+footer svg{width:18px;height:16px;fill:var(--rose);vertical-align:-2px}
+</style>
+<section id="pergunta" class="band ask">
+  <div class="wrap">
+    <h2>Emanuele, você aceita ser amada por mim pra sempre?</h2>
+    <p class="lead">Pense com carinho. Só tem uma resposta certa.</p>
+    <div class="arena" id="arena">
+      <button id="yes">Sim, aceito</button>
+      <button id="no">Não</button>
+    </div>
+    <div id="yay" hidden>
+      <p class="big">Eu sabia!</p>
+      <p>Então está combinado: pra sempre. Te amo infinitamente, Emanuele.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:32px">
+  Feito com todo o amor do mundo para Emanuele Lagoin Gonçalves <svg viewBox="0 0 100 90" aria-hidden="true"><use href="#h"/></svg>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cv=$('fx'),g=cv.getContext('2d');
+const HP=new Path2D('M50 88C20 65 0 45 0 25 0 10 12 0 27 0c11 0 19 6 23 15C54 6 62 0 73 0c15 0 27 10 27 25 0 20-20 40-50 63z');
+const cols=['#ff4d6d','#ff8fa3','#ffc9d2','#ffffff','#e0124a'];
+const pick=()=>cols[Math.random()*cols.length|0];
+let W=0,H=0,t=0,amb=0;const P=[];
+function size(){const d=Math.min(window.devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0)}
+size();addEventListener('resize',size);
+function add(o){P.push(Object.assign({r:(Math.random()-.5)*.6,ph:Math.random()*6.28,life:1,max:1,amb:0},o))}
+function burst(x,y,n){if(calm)return;for(let i=0;i<n;i++){const a=Math.random()*6.28,s=1.5+Math.random()*5,l=50+Math.random()*50;add({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-2.2,s:10+Math.random()*18,c:pick(),life:l,max:l})}}
+function frame(){
+  t++;g.clearRect(0,0,W,H);
+  if(amb<24&&Math.random()<.05){amb++;add({x:Math.random()*W,y:H+30,vx:0,vy:-(.35+Math.random()*.7),s:8+Math.random()*16,c:pick(),amb:1})}
+  for(let i=P.length-1;i>=0;i--){
+    const p=P[i];let a;
+    if(p.amb){p.y+=p.vy;p.x+=Math.sin(t*.02+p.ph)*.35;a=.3;if(p.y<-40){P.splice(i,1);amb--;continue}}
+    else{p.vy+=.1;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.life--;a=Math.max(0,p.life/p.max);if(p.life<=0){P.splice(i,1);continue}}
+    g.save();g.translate(p.x,p.y);g.rotate(p.r+(p.amb?Math.sin(t*.02+p.ph)*.2:0));const k=p.s/100;g.scale(k,k);g.translate(-50,-45);g.globalAlpha=a;g.fillStyle=p.c;g.fill(HP);g.restore();
+  }
+  requestAnimationFrame(frame);
+}
+if(!calm)requestAnimationFrame(frame);
+
+const L=['Você é o meu lugar favorito no mundo.','Cada dia ao seu lado é um presente.','Meu coração escolhe você, todos os dias.','Com você, tudo faz mais sentido.','Eu te amo mais do que as palavras conseguem dizer.','Você é a minha pessoa preferida.'];
+const tw=$('tw');let li=0,ci=L[0].length,del=true;
+function tick(){
+  if(del){ci--;if(ci<=0){del=false;li=(li+1)%L.length;ci=0}}
+  else{ci++;if(ci>=L[li].length){tw.textContent=L[li];del=true;setTimeout(tick,2800);return}}
+  tw.textContent=L[li].slice(0,ci);setTimeout(tick,del?26:55);
+}
+if(calm)setInterval(()=>{li=(li+1)%L.length;tw.textContent=L[li]},4500);else setTimeout(tick,2800);
+
+let beats=0;const bh=$('bigheart'),hint=$('beats');
+bh.addEventListener('click',e=>{e.stopPropagation();beats++;const r=bh.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height*.45,36);hint.textContent=beats===1?'Viu? Ele bate só por você.':`Meu coração já disparou ${beats} vezes por você.`});
+
+document.addEventListener('click',e=>{
+  if(e.target.closest('#no,#yes'))return;
+  const b=e.target.closest('[data-burst]');let x=e.clientX,y=e.clientY;
+  if(b&&e.detail===0){const r=b.getBoundingClientRect();x=r.left+r.width/2;y=r.top+r.height/2}
+  burst(x,y,b?+b.dataset.burst:7);
+});
+
+const no=$('no'),yes=$('yes'),ar=$('arena');let ys=1,tries=0;
+const msgs=['Não','Tem certeza?','Pensa bem…','Botão errado','Tenta o outro','Impossível'];
+function dodge(e){
+  if(e&&e.preventDefault)e.preventDefault();
+  tries++;no.textContent=msgs[tries%msgs.length];
+  const a=ar.getBoundingClientRect(),w=no.offsetWidth,h=no.offsetHeight,yr=yes.getBoundingClientRect();
+  let x=0,y=0,k=0;
+  do{x=Math.random()*Math.max(0,a.width-w);y=Math.random()*Math.max(0,a.height-h);k++}
+  while(k<25&&Math.abs(a.left+x+w/2-(yr.left+yr.width/2))<w&&Math.abs(a.top+y+h/2-(yr.top+yr.height/2))<h+12);
+  no.style.left=x+'px';no.style.top=y+'px';
+  ys=Math.min(1.5,ys+.06);yes.style.transform=`scale(${ys})`;
+}
+no.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')dodge()});
+no.addEventListener('pointerdown',dodge);
+no.addEventListener('click',dodge);
+yes.addEventListener('click',()=>{
+  ar.hidden=true;$('yay').hidden=false;
+  for(let k=0;k<8;k++)setTimeout(()=>burst(W*(.15+Math.random()*.7),H*(.2+Math.random()*.5),34),k*170);
+});
+}
+</script>
+</body>
+</html>
